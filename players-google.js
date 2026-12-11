@@ -13,11 +13,11 @@ const LISTS = [
 
 fetch(PLAYERS_URL)
 .then(response => {
-    if (!response.ok) throw new Error("Errore nel caricamento del foglio");
+    if (!response.ok) throw new Error("Errore nel caricamento Google Sheets");
     return response.text();
 })
 .then(csv => {
-    const rows = csv.trim().split(/\r?\n/);
+    const rows = csv.trim().replace(/^\uFEFF/, "").split(/\r?\n/);
     const headers = rows[0].split(",").map(h => h.trim());
 
     const players = rows.slice(1).map(row => {
@@ -25,12 +25,13 @@ fetch(PLAYERS_URL)
         const player = {};
 
         headers.forEach((header, index) => {
-            player[header] = values[index]?.trim() || "";
+            player[header] = (values[index] || "").trim();
         });
 
         return player;
     });
 
+    console.log("ENTRY LIST:", players);
     renderEntryLists(players);
 })
 .catch(error => {
@@ -40,6 +41,11 @@ fetch(PLAYERS_URL)
 function renderEntryLists(players) {
     LISTS.forEach(list => {
         const container = document.getElementById(list.id);
+
+        if (!container) {
+            console.error("Contenitore non trovato:", list.id);
+            return;
+        }
 
         const section = document.createElement("section");
         section.className = "entry-list " + list.category.toLowerCase().replace(" ", "-");
@@ -53,68 +59,23 @@ function renderEntryLists(players) {
 
         for (let position = 1; position <= list.slots; position++) {
             const player = players.find(p =>
-                p.Category === list.category &&
+                p.Category?.trim().toUpperCase() === list.category &&
                 Number(p.Position) === position
             );
 
             const row = document.createElement("div");
             row.className = "entry-player";
 
-            if (player) {
-                row.innerHTML = `
-                    <span class="entry-position">${position}</span>
-                    <span class="entry-flag">${countryFlag(player.Country)}</span>
-                    <span class="entry-name">${player.Name}</span>
-                    <span class="entry-ranking">${player.Ranking || "-"}</span>
-                `;
-            } else {
-                row.innerHTML = `
-                    <span class="entry-position">${position}</span>
-                    <span class="entry-flag"></span>
-                    <span class="entry-name"></span>
-                    <span class="entry-ranking"></span>
-                `;
-            }
+            row.innerHTML = `
+                <span class="entry-position">${position}</span>
+                <span class="entry-flag">${player ? player.Country.toUpperCase() : ""}</span>
+                <span class="entry-name">${player ? player.Name : ""}</span>
+                <span class="entry-ranking">${player ? player.Ranking || "-" : ""}</span>
+            `;
 
             rowsContainer.appendChild(row);
         }
 
         container.replaceChildren(section);
     });
-}
-
-function countryFlag(code) {
-    const countries = {
-        ITA: "🇮🇹",
-        ESP: "🇪🇸",
-        FRA: "🇫🇷",
-        GER: "🇩🇪",
-        USA: "🇺🇸",
-        GBR: "🇬🇧",
-        AUT: "🇦🇹",
-        SUI: "🇨🇭",
-        CZE: "🇨🇿",
-        POL: "🇵🇱",
-        CRO: "🇭🇷",
-        SRB: "🇷🇸",
-        ROU: "🇷🇴",
-        SWE: "🇸🇪",
-        NOR: "🇳🇴",
-        BEL: "🇧🇪",
-        NED: "🇳🇱",
-        ARG: "🇦🇷",
-        BRA: "🇧🇷",
-        JPN: "🇯🇵",
-        CHN: "🇨🇳",
-        AUS: "🇦🇺",
-        CAN: "🇨🇦",
-        UKR: "🇺🇦",
-        SVK: "🇸🇰",
-        SLO: "🇸🇮",
-        HUN: "🇭🇺",
-        GRE: "🇬🇷",
-        TUR: "🇹🇷"
-    };
-
-    return countries[(code || "").trim().toUpperCase()] || "";
 }
