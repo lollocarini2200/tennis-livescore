@@ -804,3 +804,30 @@ color:white;
         padding: 12px;
     }
 }
+
+
+/* ALLINEAMENTO ENTRY LIST */
+
+.entry-player {
+    grid-template-columns: 32px 42px minmax(0, 1fr) 55px;
+    align-items: center;
+    gap: 8px;
+}
+
+.entry-flag {
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+    color: #555;
+}
+
+.entry-name {
+    text-align: left;
+    min-width: 0;
+}
+
+.entry-ranking {
+    text-align: right;
+}
+
