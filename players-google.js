@@ -18,6 +18,9 @@ fetch(PLAYERS_URL)
 })
 .then(csv => {
     const rows = csv.trim().replace(/^\uFEFF/, "").split(/\r?\n/);
+    const lastUpdate = rows[1].split(",")[5].trim();
+document.getElementById("last-update").textContent =
+    "LAST UPDATE: " + lastUpdate;
     const headers = rows[0].split(",").map(h => h.trim());
 
     const players = rows.slice(1).map(row => {
