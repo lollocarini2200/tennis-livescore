@@ -680,3 +680,123 @@ color:white;
 
 }
 
+
+/* ==========================
+   ENTRY LIST
+========================== */
+
+.entry-list-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    width: 95%;
+    max-width: 1500px;
+    margin: 35px auto;
+    align-items: start;
+}
+
+.entry-gender {
+    min-width: 0;
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.entry-gender > h2 {
+    text-align: center;
+    color: white;
+    padding: 14px;
+    margin: 0 0 20px;
+    border-radius: 8px;
+    font-size: 25px;
+}
+
+.boys > h2 {
+    background: #0b3d91;
+}
+
+.girls > h2 {
+    background: #713b8f;
+}
+
+.entry-list {
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    border: 1px solid #ddd;
+}
+
+.entry-list h3 {
+    margin: 0;
+    padding: 11px 14px;
+    color: white;
+    font-size: 16px;
+}
+
+.boys-md h3,
+.girls-md h3 {
+    background: #2463a5;
+}
+
+.boys-q h3,
+.girls-q h3 {
+    background: #d9822b;
+}
+
+.boys-alt h3,
+.girls-alt h3 {
+    background: #68717d;
+}
+
+.entry-player {
+    display: grid;
+    grid-template-columns: 32px 32px minmax(0, 1fr) 55px;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 4px 10px;
+    border-bottom: 1px solid #eee;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.entry-player:last-child {
+    border-bottom: none;
+}
+
+.entry-position {
+    color: #777;
+    text-align: center;
+    font-weight: bold;
+}
+
+.entry-flag {
+    font-size: 19px;
+    text-align: center;
+}
+
+.entry-name {
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.entry-ranking {
+    text-align: right;
+    color: #555;
+    font-weight: bold;
+}
+
+@media (max-width: 750px) {
+    .entry-list-container {
+        grid-template-columns: 1fr;
+        width: 94%;
+        gap: 18px;
+    }
+
+    .entry-gender {
+        padding: 12px;
+    }
+}
