@@ -1,46 +1,39 @@
+
 <!DOCTYPE html>
 <html>
 
 <head>
-
-<title>PLAYERS</title>
-
-<link rel="stylesheet" href="style.css">
-
+    <title>PLAYERS - ENTRY LIST</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 
 <body>
 
-
 <header>
-
-<h1>PLAYERS</h1>
-
+    <h1>ENTRY LIST</h1>
 </header>
 
-<div class="category-menu">
+<main class="entry-list-container">
 
-<button onclick="showCategory('BOYS')">
-BOYS
-</button>
+    <section class="entry-gender boys">
+        <h2>BOYS</h2>
 
-<button onclick="showCategory('GIRLS')">
-GIRLS
-</button>
+        <div id="boys-md"></div>
+        <div id="boys-q"></div>
+        <div id="boys-alt"></div>
+    </section>
 
-<button onclick="showCategory('ALL')">
-ALL
-</button>
+    <section class="entry-gender girls">
+        <h2>GIRLS</h2>
 
-</div>
+        <div id="girls-md"></div>
+        <div id="girls-q"></div>
+        <div id="girls-alt"></div>
+    </section>
 
-<div id="players" class="players-container"></div>
-
+</main>
 
 <script src="players-google.js"></script>
 
-
 </body>
-
 </html>
