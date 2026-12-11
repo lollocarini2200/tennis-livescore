@@ -87,6 +87,9 @@ function countryFlag(code) {
     if (!code || code.length !== 3) return "";
 
     const countries = {
+        
+function countryFlag(code) {
+    const countries = {
         ITA: "🇮🇹",
         ESP: "🇪🇸",
         FRA: "🇫🇷",
@@ -116,6 +119,11 @@ function countryFlag(code) {
         HUN: "🇭🇺",
         GRE: "🇬🇷",
         TUR: "🇹🇷"
+    };
+
+    return countries[(code || "").trim().toUpperCase()] || "";
+}
+
     };
 
     return countries[code.toUpperCase()] || "🏳️";
