@@ -751,7 +751,7 @@ color:white;
 
 .entry-player {
     display: grid;
-    grid-template-columns: 32px 32px minmax(0, 1fr) 55px;
+    grid-template-columns: 32px 28px minmax(0, 1fr) 55px;
     align-items: center;
     gap: 8px;
     min-height: 34px;
@@ -772,8 +772,12 @@ color:white;
 }
 
 .entry-flag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
     font-size: 19px;
-    text-align: center;
+    line-height: 1;
 }
 
 .entry-name {
